@@ -1,0 +1,190 @@
+syntax = "proto3";
+
+package movies;
+
+service MovieService {
+  rpc ListMovies(ListMoviesRequest) returns (ListMoviesResponse);
+  rpc GetMovie(GetMovieRequest) returns (GetMovieResponse);
+  rpc CreateMovie(CreateMovieRequest) returns (CreateMovieResponse);
+  rpc UpdateMovie(UpdateMovieRequest) returns (UpdateMovieResponse);
+  rpc DeleteMovie(DeleteMovieRequest) returns (DeleteMovieResponse);
+  rpc ListMovieActors(ListMovieActorsRequest) returns (ListMovieActorsResponse);
+  rpc AddActorToMovie(AddActorToMovieRequest) returns (AddActorToMovieResponse);
+}
+
+service ActorService {
+  rpc ListActors(ListActorsRequest) returns (ListActorsResponse);
+  rpc GetActor(GetActorRequest) returns (GetActorResponse);
+  rpc CreateActor(CreateActorRequest) returns (CreateActorResponse);
+  rpc UpdateActor(UpdateActorRequest) returns (UpdateActorResponse);
+  rpc DeleteActor(DeleteActorRequest) returns (DeleteActorResponse);
+}
+
+service GenreService {
+  rpc ListGenres(ListGenresRequest) returns (ListGenresResponse);
+  rpc GetGenre(GetGenreRequest) returns (GetGenreResponse);
+  rpc CreateGenre(CreateGenreRequest) returns (CreateGenreResponse);
+  rpc UpdateGenre(UpdateGenreRequest) returns (UpdateGenreResponse);
+  rpc DeleteGenre(DeleteGenreRequest) returns (DeleteGenreResponse);
+}
+
+message Movie {
+  string id = 1;
+  string title = 2;
+  int32 release_year = 3;
+  string genre_id = 4;
+  string genre_name = 5;
+  repeated string actor_ids = 6;
+  repeated string actor_names = 7;
+}
+
+message Actor {
+  string id = 1;
+  string name = 2;
+  string birth_date = 3;
+}
+
+message Genre {
+  string id = 1;
+  string name = 2;
+}
+
+message ListMoviesRequest {}
+
+message ListMoviesResponse {
+  repeated Movie movies = 1;
+}
+
+message GetMovieRequest {
+  string id = 1;
+}
+
+message GetMovieResponse {
+  Movie movie = 1;
+}
+
+message CreateMovieRequest {
+  string title = 1;
+  int32 release_year = 2;
+  string genre_id = 3;
+}
+
+message CreateMovieResponse {
+  Movie movie = 1;
+}
+
+message UpdateMovieRequest {
+  string id = 1;
+  string title = 2;
+  int32 release_year = 3;
+  string genre_id = 4;
+}
+
+message UpdateMovieResponse {
+  Movie movie = 1;
+}
+
+message DeleteMovieRequest {
+  string id = 1;
+}
+
+message DeleteMovieResponse {
+  bool success = 1;
+}
+
+message ListMovieActorsRequest {
+  string movie_id = 1;
+}
+
+message ListMovieActorsResponse {
+  repeated Actor actors = 1;
+}
+
+message AddActorToMovieRequest {
+  string movie_id = 1;
+  string actor_id = 2;
+}
+
+message AddActorToMovieResponse {
+  bool success = 1;
+}
+
+message ListActorsRequest {}
+
+message ListActorsResponse {
+  repeated Actor actors = 1;
+}
+
+message GetActorRequest {
+  string id = 1;
+}
+
+message GetActorResponse {
+  Actor actor = 1;
+}
+
+message CreateActorRequest {
+  string name = 1;
+  string birth_date = 2;
+}
+
+message CreateActorResponse {
+  Actor actor = 1;
+}
+
+message UpdateActorRequest {
+  string id = 1;
+  string name = 2;
+  string birth_date = 3;
+}
+
+message UpdateActorResponse {
+  Actor actor = 1;
+}
+
+message DeleteActorRequest {
+  string id = 1;
+}
+
+message DeleteActorResponse {
+  bool success = 1;
+}
+
+message ListGenresRequest {}
+
+message ListGenresResponse {
+  repeated Genre genres = 1;
+}
+
+message GetGenreRequest {
+  string id = 1;
+}
+
+message GetGenreResponse {
+  Genre genre = 1;
+}
+
+message CreateGenreRequest {
+  string name = 1;
+}
+
+message CreateGenreResponse {
+  Genre genre = 1;
+}
+
+message UpdateGenreRequest {
+  string id = 1;
+  string name = 2;
+}
+
+message UpdateGenreResponse {
+  Genre genre = 1;
+}
+
+message DeleteGenreRequest {
+  string id = 1;
+}
+
+message DeleteGenreResponse {
+  bool success = 1;
+}

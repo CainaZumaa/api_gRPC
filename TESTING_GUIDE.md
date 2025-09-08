@@ -1,14 +1,12 @@
 # 🧪 Guia de Testes - API gRPC
 
-## 🎯 **Como a Galera Testa APIs gRPC**
-
-### **1. 🚀 Postman (Recomendado para Iniciantes)**
+### **1. 🚀 Postman**
 
 #### **Passo a Passo:**
 
 1. **Abrir Postman**
 2. **Criar nova requisição**
-3. **Selecionar "gRPC"** (não HTTP)
+3. **Selecionar "gRPC"**
 4. **URL**: `localhost:50051`
 5. **Importar arquivo**: `proto/movies.proto`
 6. **Selecionar serviço**: `movies.MovieService`
@@ -45,7 +43,7 @@ Parâmetros: {
 }
 ```
 
-### **2. 🔧 grpcurl (CLI - Mais Usado)**
+### **2. 🔧 grpcurl (CLI)**
 
 #### **Instalação:**
 
@@ -154,24 +152,7 @@ call GetMovie
 | **Métodos**   | GET, POST, PUT, DELETE | Métodos customizados             |
 | **Teste**     | Postman tradicional    | Postman gRPC, grpcurl, BloomRPC  |
 
-## 🛠️ **Ferramentas Recomendadas por Cenário**
-
-### **Para Desenvolvimento:**
-
-- **Postman** (mais fácil)
-- **BloomRPC** (interface bonita)
-
-### **Para CI/CD:**
-
-- **grpcurl** (scriptável)
-- **Cliente Node.js** (como o nosso)
-
-### **Para Debug:**
-
-- **Evans** (interativo)
-- **grpcurl** (rápido)
-
-## 🚀 **Testando Nossa API**
+## 🚀 **Testando API**
 
 ### **1. Iniciar Servidor:**
 
@@ -196,19 +177,3 @@ grpcurl -plaintext -d '{}' localhost:50051 movies.MovieService/ListMovies
 ```bash
 npm run test
 ```
-
-## 💡 **Dicas Importantes**
-
-1. **gRPC não é REST**: Não use URLs como `/api/movies`
-2. **Protocol Buffers**: Dados são binários, não JSON
-3. **Reflection**: Alguns servidores suportam descoberta automática
-4. **TLS**: Em produção, use certificados SSL
-5. **Streaming**: gRPC suporta streams (não implementado aqui)
-
-## 🎉 **Resumo**
-
-- **Iniciantes**: Use **Postman** com suporte gRPC
-- **Desenvolvedores**: Use **grpcurl** para testes rápidos
-- **Interface Gráfica**: Use **BloomRPC**
-- **Automação**: Use **cliente Node.js** (como o nosso)
-- **Debug**: Use **Evans** para exploração interativa

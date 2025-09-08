@@ -19,6 +19,7 @@ src/
 ## 🚀 Funcionalidades
 
 ### MovieService
+
 - ✅ Listar todos os filmes
 - ✅ Obter filme por ID
 - ✅ Criar filme
@@ -28,6 +29,7 @@ src/
 - ✅ Adicionar ator a um filme
 
 ### ActorService
+
 - ✅ Listar todos os atores
 - ✅ Obter ator por ID
 - ✅ Criar ator
@@ -35,6 +37,7 @@ src/
 - ✅ Deletar ator
 
 ### GenreService
+
 - ✅ Listar todos os gêneros
 - ✅ Obter gênero por ID
 - ✅ Criar gênero
@@ -52,87 +55,6 @@ src/
 - **gRPC** com Protocol Buffers
 - **@grpc/grpc-js** - Implementação gRPC para Node.js
 - **@grpc/proto-loader** - Carregamento dinâmico de arquivos .proto
-
-## 📦 Instalação
-
-```bash
-# Clone o repositório
-git clone <seu-repo-url>
-cd api_gRPC
-
-# Instale as dependências
-npm install
-```
-
-## 🚀 Execução
-
-### Servidor
-```bash
-npm run dev
-```
-
-### Cliente de Demonstração
-```bash
-npm run client
-```
-
-### Cliente de Testes
-```bash
-npm run test
-```
-
-## 🧪 Testando a API
-
-### 1. Postman (Recomendado)
-1. Abra o Postman
-2. Crie uma nova requisição gRPC
-3. URL: `localhost:50051`
-4. Importe o arquivo `proto/movies.proto`
-5. Teste os métodos disponíveis
-
-### 2. grpcurl (CLI)
-```bash
-# Listar filmes
-grpcurl -plaintext -d '{}' localhost:50051 movies.MovieService/ListMovies
-
-# Buscar filme por ID
-grpcurl -plaintext -d '{"id": "1"}' localhost:50051 movies.MovieService/GetMovie
-
-# Criar filme
-grpcurl -plaintext -d '{"title": "Avatar", "release_year": 2009, "genre_id": "2"}' localhost:50051 movies.MovieService/CreateMovie
-```
-
-### 3. BloomRPC
-1. Baixe o BloomRPC
-2. Importe `proto/movies.proto`
-3. Conecte em `localhost:50051`
-4. Teste os métodos visualmente
-
-## 📋 Exemplos de Uso
-
-### Criar um Filme
-```json
-{
-  "title": "Interstellar",
-  "release_year": 2014,
-  "genre_id": "2"
-}
-```
-
-### Buscar Filme por ID
-```json
-{
-  "id": "1"
-}
-```
-
-### Adicionar Ator a Filme
-```json
-{
-  "movie_id": "1",
-  "actor_id": "3"
-}
-```
 
 ## 🏛️ Estrutura do Projeto
 
@@ -179,46 +101,18 @@ api_gRPC/
 O projeto inclui dados simulados para demonstração:
 
 ### Filmes
+
 - The Matrix (1999) - Action
 - Inception (2010) - Sci-Fi
 
 ### Atores
+
 - Keanu Reeves (1964-09-02)
 - Leonardo DiCaprio (1974-11-11)
-- Marion Cotillard (1975-09-30)
+- Ryan Gosling (1980-11-12)
 
 ### Gêneros
+
 - Action
 - Sci-Fi
 - Drama
-
-## 🎯 Características Técnicas
-
-- **Arquitetura Limpa**: Separação clara de responsabilidades
-- **TypeScript**: Tipagem estática para maior segurança
-- **gRPC**: Comunicação eficiente com Protocol Buffers
-- **Injeção de Dependência**: Services recebem datasources
-- **Tratamento de Erros**: Códigos gRPC apropriados
-- **Dados Simulados**: Arrays em memória para demonstração
-
-## 🤝 Contribuição
-
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
-## 📝 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
-
-## 👨‍💻 Autor
-
-Seu Nome - [@seu-usuario](https://github.com/seu-usuario)
-
-## 🙏 Agradecimentos
-
-- Google gRPC Team
-- Node.js Community
-- TypeScript Team
